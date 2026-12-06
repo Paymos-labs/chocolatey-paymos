@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+  <metadata>
+    <id>paymos-mcp</id>
+    <version>1.0.0</version>
+    <title>Paymos MCP Server</title>
+    <authors>Paymos Labs</authors>
+    <owners>paymos</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <licenseUrl>https://github.com/Paymos-labs/mcp/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://paymos.io</projectUrl>
+    <docsUrl>https://paymos.io/docs/mcp</docsUrl>
+    <projectSourceUrl>https://github.com/Paymos-labs/mcp</projectSourceUrl>
+    <packageSourceUrl>https://github.com/Paymos-labs/chocolatey-paymos</packageSourceUrl>
+    <bugTrackerUrl>https://github.com/Paymos-labs/mcp/issues</bugTrackerUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/Paymos-labs/chocolatey-paymos@v1.0.0/icon.png</iconUrl>
+    <copyright>Copyright (c) 2026 Paymos Labs</copyright>
+    <summary>Official Paymos Model Context Protocol (MCP) server launcher for non-custodial stablecoin payments across 13 blockchains.</summary>
+    <description><![CDATA[Official [Paymos](https://paymos.io) Model Context Protocol (MCP) server launcher for Windows.
+
+Connect AI coding assistants and agents (Claude Desktop, Cursor, Windsurf, VS Code, Cline, Zed) to the Paymos Merchant API for non-custodial USDT, USDC, USD1, DAI, and gold-backed XAUT invoicing, payment channels, refunds, withdrawals, and webhook management across 13 blockchain networks.
+
+### Usage
+
+After installation, run:
+
+```powershell
+paymos-mcp
+```
+
+Or configure `paymos-mcp` as a stdio MCP command in your AI client.
+
+### Links
+
+- Website: https://paymos.io
+- MCP Documentation: https://paymos.io/docs/mcp
+- Source Repository: https://github.com/Paymos-labs/mcp
+]]></description>
+    <releaseNotes>https://github.com/Paymos-labs/mcp/releases</releaseNotes>
+    <tags>paymos mcp model-context-protocol stablecoins usdt usdc payments crypto cli nodejs</tags>
+    <dependencies>
+      <dependency id="nodejs-lts" version="20.0.0" />
+    </dependencies>
+  </metadata>
+  <files>
+    <file src="tools\**" target="tools" />
+  </files>
+</package>

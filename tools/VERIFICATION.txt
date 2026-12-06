@@ -1,0 +1,13 @@
+VERIFICATION
+Verification is intended to assist the Chocolatey moderators and community
+in verifying that this package's contents are trustworthy.
+
+1. This package contains no compiled binaries. It ships a plain-text Windows
+   command launcher (`tools\paymos-mcp.cmd`) that invokes the official
+   MIT-licensed npm package `@paymos/mcp@1.11.1` published by Paymos Labs:
+   - npm package: https://www.npmjs.com/package/@paymos/mcp
+   - Source code: https://github.com/Paymos-labs/mcp
+   - Official documentation: https://paymos.io/docs/mcp
+
+2. License file (`tools\LICENSE.txt`) is copied verbatim from:
+   https://github.com/Paymos-labs/mcp/blob/main/LICENSE
