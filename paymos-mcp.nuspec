@@ -2,7 +2,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
   <metadata>
     <id>paymos-mcp</id>
-    <version>1.0.0</version>
+    <version>1.0.1</version>
     <title>Paymos MCP Server</title>
     <authors>Paymos Labs</authors>
     <owners>paymos</owners>
@@ -15,10 +15,10 @@
     <bugTrackerUrl>https://github.com/Paymos-labs/mcp/issues</bugTrackerUrl>
     <iconUrl>https://cdn.jsdelivr.net/gh/Paymos-labs/chocolatey-paymos@v1.0.0/icon.png</iconUrl>
     <copyright>Copyright (c) 2026 Paymos Labs</copyright>
-    <summary>Official Paymos Model Context Protocol (MCP) server launcher for non-custodial stablecoin payments across 13 blockchains.</summary>
+    <summary>Official Paymos Model Context Protocol (MCP) server launcher for USDT, USDC, USD1, DAI, and gold-backed XAUT payments across 13 mainnet networks.</summary>
     <description><![CDATA[Official [Paymos](https://paymos.io) Model Context Protocol (MCP) server launcher for Windows.
 
-Connect AI coding assistants and agents (Claude Desktop, Cursor, Windsurf, VS Code, Cline, Zed) to the Paymos Merchant API for non-custodial USDT, USDC, USD1, DAI, and gold-backed XAUT invoicing, payment channels, refunds, withdrawals, and webhook management across 13 blockchain networks.
+Connect AI coding assistants and agents (Claude Desktop, Cursor, Windsurf, VS Code, Cline, Zed) to the Paymos Merchant API for USDT, USDC, USD1, DAI, and gold-backed XAUT invoicing, payment channels, refunds, withdrawals, and webhook management across 13 mainnet networks (11 withdrawal networks).
 
 ### Usage
 
