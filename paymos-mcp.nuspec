@@ -22,6 +22,8 @@ Connect AI coding assistants and agents (Claude Desktop, Cursor, Windsurf, VS Co
 
 During `choco install`, `@paymos/mcp@1.12.1` is installed locally under the package tools directory so `paymos-mcp` starts immediately without downloading packages at runtime.
 
+Using the merchant and Sandbox tools requires a Paymos merchant account (sign-in by OAuth), while the offline documentation mode works without an account.
+
 ### Usage
 
 After installation, run:
