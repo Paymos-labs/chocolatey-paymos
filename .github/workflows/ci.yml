@@ -1,0 +1,100 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6
+        with:
+          persist-credentials: false
+
+      - name: Validate paymos-mcp.nuspec XML and file entries
+        run: |
+          python3 - <<'PY'
+          import glob
+          import pathlib
+          import xml.etree.ElementTree as ET
+
+          nuspec_path = pathlib.Path("paymos-mcp.nuspec")
+          assert nuspec_path.is_file(), "Missing paymos-mcp.nuspec"
+
+          tree = ET.parse(nuspec_path)
+          root = tree.getroot()
+          ns_prefix = root.tag.split("}")[0] + "}" if "}" in root.tag else ""
+
+          metadata = root.find(f"{ns_prefix}metadata")
+          assert metadata is not None, "Missing <metadata> element in paymos-mcp.nuspec"
+
+          required = ("id", "version", "authors", "description", "projectUrl", "licenseUrl")
+          parsed = {}
+          for tag in required:
+              elem = metadata.find(f"{ns_prefix}{tag}")
+              text = (elem.text or "").strip() if elem is not None else ""
+              assert text, f"Missing or empty required metadata element <{tag}>"
+              parsed[tag] = text
+
+          files_elem = root.find(f"{ns_prefix}files")
+          assert files_elem is not None, "Missing <files> element in paymos-mcp.nuspec"
+          file_entries = files_elem.findall(f"{ns_prefix}file")
+          assert file_entries, "<files> must declare at least one <file> entry"
+
+          for entry in file_entries:
+              src = (entry.attrib.get("src") or "").strip()
+              assert src, "<file> entry is missing src attribute"
+              pattern = src.replace("\\", "/")
+              matches = [
+                  p for p in glob.glob(pattern, recursive=True)
+                  if pathlib.Path(p).is_file()
+              ]
+              assert matches, f"<file src='{src}'> did not match any existing file on disk"
+
+          print(f"OK: {parsed['id']}@{parsed['version']} ({len(file_entries)} file rule(s) verified)")
+          PY
+
+      - name: Validate PowerShell scripts via AST parser
+        run: |
+          pwsh -NoProfile -Command '
+            $ErrorActionPreference = "Stop"
+            $scripts = @(
+              "tools/chocolateyinstall.ps1",
+              "tools/chocolateyuninstall.ps1"
+            )
+            foreach ($script in $scripts) {
+              if (-not (Test-Path -LiteralPath $script)) {
+                throw "Missing PowerShell script: $script"
+              }
+              $fullPath = (Resolve-Path -LiteralPath $script).ProviderPath
+              $tokens = $null
+              $errors = $null
+              [void][System.Management.Automation.Language.Parser]::ParseFile($fullPath, [ref]$tokens, [ref]$errors)
+              if ($errors -and $errors.Count -gt 0) {
+                foreach ($err in $errors) {
+                  Write-Error "${script}:$($err.Extent.StartLineNumber): $($err.Message)"
+                }
+                exit 1
+              }
+              Write-Host "OK: $script (0 parse errors, $($tokens.Count) tokens)"
+            }
+          '
+
+      - name: Verify required package files exist and are non-empty
+        run: |
+          for file in tools/paymos-mcp.cmd icon.png README.md; do
+            if [ ! -s "$file" ]; then
+              echo "::error::Required file is missing or empty: $file"
+              exit 1
+            fi
+          done
+          echo "OK: tools/paymos-mcp.cmd, icon.png, and README.md exist and are non-empty"
